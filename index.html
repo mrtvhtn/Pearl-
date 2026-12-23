@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Принц и Жемчужина • Живой арамейский</title>
+<style>
+  body {
+    margin: 0; padding: 20px; background: #0a1324; color: #f7f2e7;
+    font-family: Georgia, "Times New Roman", serif;
+    display: flex; flex-direction: column; align-items: center; min-height: 100vh;
+  }
+  .frame {
+    max-width: 560px; width: 100%; border: 1.5px solid #c9a654; padding: 8px;
+    background: radial-gradient(circle at top, #152544, #0a1324);
+    box-shadow: 0 18px 45px rgba(0,0,0,0.75);
+  }
+  .inner {
+    border: 0.7px solid rgba(201,166,84,0.5); padding: 28px 22px; text-align: center;
+  }
+  .sub-top { font-size: 11px; letter-spacing: 3px; color: #d9bc75; text-transform: uppercase; margin-bottom: 8px; }
+  h1 { font-size: 24px; color: #ffffff; margin: 0 0 8px; font-weight: normal; letter-spacing: 1px; }
+  .hint { font-size: 13px; font-style: italic; color: #c4b89e; margin-bottom: 20px; }
+  .story-btn {
+    background: linear-gradient(135deg, #b8923a, #e6c670); color: #0a1324;
+    border: none; padding: 10px 20px; border-radius: 24px; font-family: Georgia, serif;
+    font-weight: bold; font-size: 13px; cursor: pointer; margin-bottom: 24px;
+  }
+  .parable {
+    font-size: 16.5px; line-height: 1.95; text-align: justify; color: #f2ece1; margin-bottom: 24px;
+  }
+  .word {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 2px 10px; margin: 0 3px; border-radius: 6px;
+    background: rgba(201, 166, 84, 0.14); border-bottom: 1.5px solid #d9bc75;
+    color: #ffe08a; font-size: 19px; cursor: pointer;
+    transition: all 0.45s ease; vertical-align: middle; min-width: 68px; min-height: 34px;
+  }
+  .word:hover, .word.active {
+    background: rgba(201, 166, 84, 0.28); transform: scale(1.06);
+    box-shadow: 0 0 16px rgba(217, 188, 117, 0.35);
+  }
+  .word svg { width: 32px; height: 24px; animation: fadeIn 0.5s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: scale(0.7); } to { opacity: 1; transform: scale(1); } }
+  .card {
+    display: none; margin-top: 18px; padding: 18px; border-radius: 10px;
+    background: rgba(11, 21, 40, 0.9); border: 1px solid #c9a654; text-align: center;
+    animation: fadeIn 0.4s ease;
+  }
+  .card-art svg { width: 64px; height: 48px; margin-bottom: 6px; }
+  .card-ar { font-size: 26px; color: #ffe08a; margin: 4px 0; }
+  .card-tr { font-size: 15px; color: #d9bc75; font-style: italic; margin-bottom: 8px; }
+  .card-desc { font-size: 14px; line-height: 1.6; color: #e8e0d0; }
+  .footer { margin-top: 22px; font-size: 12px; color: #9e864c; letter-spacing: 1px; }
+</style>
+</head>
+<body>
+
+<div class="frame"><div class="inner">
+  <div class="sub-top">Глава I • Живой арамейский язык</div>
+  <h1>Принц и Жемчужина</h1>
+  <div class="hint">Коснитесь золотого арамейского слова, чтобы оно превратилось в свой образ и зазвучало</div>
+
+  <button class="story-btn" onclick="playAudio('story.mp3')">▶ Слушать притчу голосом автора</button>
+
+  <div class="parable">
+    Когда я был ещё юным <span class="word" data-key="malka" onclick="reveal(this)">מַלְכָּא</span> в доме отца моего, родители сняли с меня сияющее одеяние и отправили в дальний <span class="word" data-key="orkha" onclick="reveal(this)">אוֹרְחָא</span> — за глубокое <span class="word" data-key="yamma" onclick="reveal(this)">יַמָּא</span>, в чужую землю, чтобы я добыл одну-единственную драгоценную <span class="word" data-key="marganita" onclick="reveal(this)">מַרְגָּנִיתָא</span>. В суете чужого края я уснул и забыл, кто я. Но однажды ко мне прилетело <span class="word" data-key="iggarta" onclick="reveal(this)">אִגַּרְתָּא</span> из дома, похожее на белую птицу. Оно разбудило меня, я спустился в глубину, взял сокровище и вернулся домой, где меня снова облекли в моё сияющее <span class="word" data-key="levusha" onclick="reveal(this)">לְבוּשָׁא</span> света.
+  </div>
+
+  <div class="card" id="card">
+    <div class="card-art" id="cArt"></div>
+    <div class="card-ar" id="cAr"></div>
+    <div class="card-tr" id="cTr"></div>
+    <div class="card-desc" id="cDesc"></div>
+  </div>
+
+  <div class="footer">✦ ❧ ✦ &nbsp; Marta Vakhtina • Atelier Lumière &amp; Mer &nbsp; ✦ ❧ ✦</div>
+</div></div>
+
+<audio id="player"></audio>
+
+<script>
+const words = {
+  malka: {
+    ar: 'מַלְכָּא', tr: 'Малка́ — Царь, Царевич (корень מ-ל-כ)',
+    desc: 'Образ благородного происхождения души. Даже вдали от дома душа сохраняет царское достоинство и память о своём источнике.',
+    svg: '<svg viewBox="0 0 64 48" fill="none" stroke="#ffe08a" stroke-width="2"><path d="M10 36 L14 16 L26 26 L32 10 L38 26 L50 16 L54 36 Z"/><line x1="10" y1="41" x2="54" y2="41"/></svg>'
+  },
+  orkha: {
+    ar: 'אוֹרְחָא', tr: 'Орха́ — Путь, Дорога (корень א-ר-ח)',
+    desc: 'Странствие через незнакомую землю. В древнем арамейском это не просто тропа под ногами, а судьба и движение навстречу истине.',
+    svg: '<svg viewBox="0 0 64 48" fill="none" stroke="#ffe08a" stroke-width="2"><path d="M16 42 C18 28, 44 26, 40 12"/><path d="M28 42 C30 30, 52 28, 48 12" stroke-opacity="0.6"/><circle cx="44" cy="8" r="2.5" fill="#ffe08a"/></svg>'
+  },
+  yamma: {
+    ar: 'יַמָּא', tr: 'Ямма́ — Море, Глубина (корень י-מ-מ)',
+    desc: 'Безбрежная водная глубина, где в тишине скрыта драгоценная жемчужина, недоступная для тех, кто боится погрузиться вглубь.',
+    svg: '<svg viewBox="0 0 64 48" fill="none" stroke="#ffe08a" stroke-width="2"><path d="M6 22 Q18 14 32 22 T58 22"/><path d="M6 32 Q18 24 32 32 T58 32"/><path d="M14 40 Q26 34 38 40 T54 40" stroke-opacity="0.6"/></svg>'
+  },
+  marganita: {
+    ar: 'מַרְגָּנִיתָא', tr: 'Маргани́та — Жемчужина',
+    desc: 'Та единственная сокровенная истина, ради которой стоило оставить всё. Рождается в тишине и терпении на дне глубоких вод.',
+    svg: '<svg viewBox="0 0 64 48" fill="none" stroke="#ffe08a" stroke-width="1.8"><path d="M12 30 C16 14, 48 14, 52 30 C44 38, 20 38, 12 30 Z"/><circle cx="32" cy="27" r="6.5" fill="#fff8e7"/></svg>'
+  },
+  iggarta: {
+    ar: 'אִגַּרְתָּא', tr: 'Иггарта́ — Письмо, Весть (корень א-ג-ר)',
+    desc: 'В древней «Песне о Жемчужине» письмо отца летит к принцу как белая птица и говорит человеческим голосом, пробуждая его от сна.',
+    svg: '<svg viewBox="0 0 64 48" fill="none" stroke="#ffe08a" stroke-width="1.8"><path d="M8 26 Q24 10 32 24 Q40 10 56 26"/><path d="M22 28 L42 28 L39 40 L25 40 Z"/></svg>'
+  },
+  levusha: {
+    ar: 'לְבוּשָׁא', tr: 'Левуша́ — Сияющее одеяние (корень ל-ב-ש)',
+    desc: 'Одеяние из чистого света, которое узнаёт принца как своё отражение. Символ возвращения домой и обретения целостности.',
+    svg: '<svg viewBox="0 0 64 48" fill="none" stroke="#ffe08a" stroke-width="1.8"><path d="M32 6 L35 16 L46 19 L35 22 L32 32 L29 22 L18 19 L29 16 Z" fill="rgba(255,224,138,0.25)"/><path d="M18 42 Q32 30 46 42"/></svg>'
+  }
+};
+
+function playAudio(src) {
+  const p = document.getElementById('player');
+  p.src = src;
+  p.play().catch(() => {});
+}
+
+function reveal(el) {
+  const key = el.dataset.key;
+  const d = words[key];
+  document.querySelectorAll('.word').forEach(w => w.classList.remove('active'));
+  el.classList.add('active');
+  el.innerHTML = d.svg;
+
+  document.getElementById('cArt').innerHTML = d.svg;
+  document.getElementById('cAr').textContent = d.ar;
+  document.getElementById('cTr').textContent = d.tr;
+  document.getElementById('cDesc').textContent = d.desc;
+  document.getElementById('card').style.display = 'block';
+
+  playAudio(key + '.mp3');
+}
+</script>
+</body>
+</html>
